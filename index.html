@@ -7,7 +7,30 @@
 <title>The Universe of Yashvii</title>
 <style>
 * { box-sizing: border-box; }
-
+<section id="world" style="
+display:none;
+position:relative;
+z-index:3;
+padding:30px;
+max-width:700px;
+margin:auto;
+animation:appear 2s ease;
+">
+  <div style="font-size:65px;">🌌</div>
+  <h1>Welcome, Tenjiku</h1>
+  <p>
+    You've entered a little universe
+    where every corner holds a surprise.
+  </p>
+  <h2>✨ Choose your destination ✨</h2>
+  <p>🌸 The Garden of Little Things</p>
+  <p>📖 The Secret Archive</p>
+  <p>🎁 The Mystery Box</p>
+  <p>⏳ The Time Capsule</p>
+  <p style="font-size:14px;color:#d7b5ff;">
+    Your adventure has only just begun.
+  </p>
+</section>
 body {
   margin: 0;
   min-height: 100vh;
@@ -109,9 +132,9 @@ button:hover {
     <br><br>
     Welcome, Tenjiku.
   </p>
-  <button onclick="alert('Your little universe is waiting for you ✨')">
-    ENTER MY LITTLE UNIVERSE ✦
-  </button>
+  <button onclick="document.getElementById('welcome').style.display='none'; document.getElementById('world').style.display='block';">
+  ENTER MY LITTLE UNIVERSE ✦
+</button>
   <p class="small">A LITTLE MAGIC IS WAITING INSIDE</p>
 </main>
 
