@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Universe of Yashvii</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Georgia, serif;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 40%, #49316e, #17152f 55%, #080817);
+  overflow: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#d9baff 1px, transparent 1px);
+  background-size: 65px 65px, 105px 105px;
+  background-position: 0 0, 30px 40px;
+  animation: drift 35s linear infinite;
+  opacity: .65;
+}
+
+@keyframes drift {
+  to { transform: translateY(-100px); }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 25px;
+  max-width: 650px;
+  animation: appear 2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.moon {
+  font-size: 65px;
+  filter: drop-shadow(0 0 22px #e8c9ff);
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(34px, 8vw, 58px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin: 10px 0;
+}
+
+p {
+  color: #e2d5f5;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 16px 27px;
+  border: 1px solid #e4c5ff;
+  border-radius: 35px;
+  background: #ffffff12;
+  color: white;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #d7b5ff;
+  color: #211333;
+  box-shadow: 0 0 30px #d7b5ff;
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c6a6ed;
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<main class="content">
+  <div class="moon">☾</div>
+  <div class="small">A WORLD BEYOND IMAGINATION</div>
+  <h1>Yashvii's Universe</h1>
+  <p>
+    Somewhere in this endless universe, a little world
+    was created for someone who deserves to feel special.
+    <br><br>
+    Welcome, Tenjiku.
+  </p>
+  <button onclick="alert('Your little universe is waiting for you ✨')">
+    ENTER MY LITTLE UNIVERSE ✦
+  </button>
+  <p class="small">A LITTLE MAGIC IS WAITING INSIDE</p>
+</main>
+
+</body>
+</html>
