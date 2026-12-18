@@ -5,107 +5,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Universe of Yashvii</title>
+
 <style>
 * { box-sizing: border-box; }
-  </main>
-<section id="world" style="
-display:none;
-position:relative;
-z-index:3;
-padding:30px;
-max-width:700px;
-margin:auto;
-animation:appear 2s ease;
-">
-  <div style="font-size:65px;">🌌</div>
-  <h1>Welcome, Tenjiku</h1>
-  <p>
-    You've entered a little universe
-    where every corner holds a surprise.
-  </p>
-  <h2>✨ Choose your destination ✨</h2>
-  <p>🌸 The Garden of Little Things</p>
-  <p>📖 The Secret Archive</p>
-  <p>🎁 The Mystery Box</p>
-  <p>⏳ The Time Capsule</p>
-  <p style="font-size:14px;color:#d7b5ff;">
-    Your adventure has only just begun.
-  </p>
-</section>
-  <style>
-#world {
-  display: none;
-  min-height: 100vh;
-  width: 100%;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: radial-gradient(
-    circle at center,
-    #49316e,
-    #17152f 65%,
-    #080817
-  );
-  color: white;
-  text-align: center;
-  padding: 60px 20px;
-  overflow-y: auto;
-}
-</style>
+
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   font-family: Georgia, serif;
   color: white;
-  background:
-    radial-gradient(circle at 50% 40%, #49316e, #17152f 55%, #080817);
-  overflow: hidden;
+  background: radial-gradient(circle, #49316e, #17152f 65%, #080817);
+  overflow-x: hidden;
 }
 
 .stars {
   position: fixed;
   inset: 0;
+  pointer-events: none;
   background-image:
     radial-gradient(white 1px, transparent 1px),
     radial-gradient(#d9baff 1px, transparent 1px);
   background-size: 65px 65px, 105px 105px;
-  background-position: 0 0, 30px 40px;
-  animation: drift 35s linear infinite;
-  opacity: .65;
+  animation: drift 30s linear infinite;
 }
 
 @keyframes drift {
   to { transform: translateY(-100px); }
 }
 
-.content {
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
   position: relative;
-  z-index: 2;
-  padding: 25px;
+  z-index: 1;
+}
+
+.content {
   max-width: 650px;
-  animation: appear 2s ease;
+  animation: appear 1.5s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.moon {
-  font-size: 65px;
-  filter: drop-shadow(0 0 22px #e8c9ff);
-  margin-bottom: 20px;
-}
+.moon { font-size: 70px; }
 
 h1 {
-  font-size: clamp(34px, 8vw, 58px);
+  font-size: clamp(35px, 8vw, 58px);
   font-weight: normal;
-  letter-spacing: 3px;
-  margin: 10px 0;
+  letter-spacing: 2px;
 }
 
 p {
@@ -114,50 +68,94 @@ p {
   font-size: 17px;
 }
 
+.small {
+  color: #c6a6ed;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
 button {
-  margin-top: 25px;
-  padding: 16px 27px;
+  margin: 15px 8px;
+  padding: 15px 24px;
   border: 1px solid #e4c5ff;
-  border-radius: 35px;
+  border-radius: 30px;
   background: #ffffff12;
   color: white;
-  letter-spacing: 2px;
   cursor: pointer;
+  font-size: 13px;
+  letter-spacing: 1px;
   transition: .3s;
 }
 
 button:hover {
   background: #d7b5ff;
   color: #211333;
-  box-shadow: 0 0 30px #d7b5ff;
+  box-shadow: 0 0 25px #d7b5ff;
 }
 
-.small {
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: #c6a6ed;
+#world { display: none; }
+
+.destination {
+  padding: 15px;
+  margin: 12px auto;
+  max-width: 420px;
+  border: 1px solid #ffffff35;
+  border-radius: 15px;
+  background: #ffffff0c;
 }
 </style>
 </head>
-<body>
 
+<body>
 <div class="stars"></div>
 
-<main class="content" id="welcome">
-  <div class="moon">☾</div>
-  <div class="small">A WORLD BEYOND IMAGINATION</div>
-  <h1>Yashvii's Universe</h1>
-  <p>
-    Somewhere in this endless universe, a little world
-    was created for someone who deserves to feel special.
-    <br><br>
-    Welcome, Tenjiku.
-  </p>
-  <button onclick="document.getElementById('welcome').style.display='none'; document.getElementById('world').style.display='block';">
-  ENTER MY LITTLE UNIVERSE ✦
-</button>
-  <p class="small">A LITTLE MAGIC IS WAITING INSIDE</p>
-</main>
+<section class="screen" id="entrance">
+  <div class="content">
+    <div class="moon">☾</div>
+    <div class="small">A WORLD BEYOND IMAGINATION</div>
+    <h1>Yashvii's Universe</h1>
+    <p>
+      Somewhere in this endless universe, a little world
+      was created for someone who deserves to feel special.
+      <br><br>
+      Welcome, Tenjiku.
+    </p>
+    <button onclick="enterWorld()">
+      ENTER MY LITTLE UNIVERSE ✦
+    </button>
+    <p class="small">A LITTLE MAGIC IS WAITING INSIDE</p>
+  </div>
+</section>
+
+<section class="screen" id="world">
+  <div class="content">
+    <div class="moon">🌌</div>
+    <div class="small">YOU FOUND YOUR LITTLE WORLD</div>
+    <h1>Welcome, Tenjiku</h1>
+    <p>
+      Every star has a story.<br>
+      Every corner holds a surprise.<br>
+      And this little universe is waiting for you.
+    </p>
+
+    <h2>Choose your destination ✨</h2>
+
+    <div class="destination">🌸 The Garden of Little Things</div>
+    <div class="destination">📖 The Secret Archive</div>
+    <div class="destination">🎁 The Mystery Box</div>
+    <div class="destination">⏳ The Time Capsule</div>
+
+    <p class="small">YOUR ADVENTURE HAS JUST BEGUN</p>
+  </div>
+</section>
+
+<script>
+function enterWorld() {
+  document.getElementById("entrance").style.display = "none";
+  document.getElementById("world").style.display = "flex";
+  window.scrollTo(0, 0);
+}
+</script>
 
 </body>
 </html>
