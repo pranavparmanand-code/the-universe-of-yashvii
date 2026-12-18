@@ -140,7 +140,10 @@ button:hover {
 
     <h2>Choose your destination ✨</h2>
 
-    <div class="destination">🌸 The Garden of Little Things</div>
+    <div class="destination" onclick="openGarden()" style="cursor:pointer;">
+  🌸 The Garden of Little Things
+  <p>Click to discover little surprises ✨</p>
+</div>
     <div class="destination">📖 The Secret Archive</div>
     <div class="destination">🎁 The Mystery Box</div>
     <div class="destination">⏳ The Time Capsule</div>
@@ -148,12 +151,51 @@ button:hover {
     <p class="small">YOUR ADVENTURE HAS JUST BEGUN</p>
   </div>
 </section>
+<section class="screen" id="garden" style="display:none;">
+  <div class="content">
+    <div class="moon">🌷</div>
+    <div class="small">A LITTLE PLACE JUST FOR YOU</div>
+    <h1>Tenjiku's Garden</h1>
+    <p>
+      Every flower here holds a little surprise.
+      Pick one and discover what's waiting for you.
+    </p>
 
+    <div class="destination" onclick="flowerMessage(0)">🌸 Flower One</div>
+    <div class="destination" onclick="flowerMessage(1)">🌷 Flower Two</div>
+    <div class="destination" onclick="flowerMessage(2)">🌻 Flower Three</div>
+    <div class="destination" onclick="flowerMessage(3)">🌹 Flower Four</div>
+
+    <h2 id="flowerText">Choose a flower ✨</h2>
+
+    <button onclick="backToWorld()">← Back to Universe</button>
+  </div>
+</section>
 <script>
 function enterWorld() {
   document.getElementById("entrance").style.display = "none";
   document.getElementById("world").style.display = "flex";
   window.scrollTo(0, 0);
+} 
+  function openGarden() {
+  document.getElementById("world").style.display = "none";
+  document.getElementById("garden").style.display = "flex";
+}
+
+function backToWorld() {
+  document.getElementById("garden").style.display = "none";
+  document.getElementById("world").style.display = "flex";
+}
+
+function flowerMessage(number) {
+  const messages = [
+    "🌸 You make ordinary moments feel special.",
+    "🌷 Never forget how wonderfully unique you are.",
+    "🌻 I hope life always gives you reasons to smile.",
+    "🌹 Even the smallest things about you deserve appreciation."
+  ];
+
+  document.getElementById("flowerText").innerText = messages[number];
 }
 </script>
 
